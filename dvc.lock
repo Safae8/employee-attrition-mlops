@@ -1,0 +1,226 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: python -m src.ingest
+    deps:
+    - path: src/ingest.py
+      hash: md5
+      md5: 057861cfcc9a5d7d94507e0edf26c74b
+      size: 2879
+    params:
+      params.yaml:
+        data.source_url: 
+          https://raw.githubusercontent.com/IBM/employee-attrition-aif360/master/data/emp_attrition.csv
+    outs:
+    - path: data/raw/WA_Fn-UseC_-HR-Employee-Attrition.csv
+      hash: md5
+      md5: 699b02f7f57c2d38871d6610b3716b7d
+      size: 226503
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+    - path: data/raw/WA_Fn-UseC_-HR-Employee-Attrition.csv
+      hash: md5
+      md5: 699b02f7f57c2d38871d6610b3716b7d
+      size: 226503
+    - path: src/config.py
+      hash: md5
+      md5: db7132a3e1cfab54cc87fc60b954d2bd
+      size: 2264
+    - path: src/prepare.py
+      hash: md5
+      md5: cb70c65fd45d67f429970f6259f0e0ed
+      size: 2308
+    params:
+      params.yaml:
+        data.drop_columns:
+        - EmployeeCount
+        - Over18
+        - StandardHours
+        - EmployeeNumber
+        data.target: Attrition
+        split:
+          test_size: 0.2
+          random_state: 42
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 458a9c2633f164ffee1d820cace0576e
+      size: 41966
+    - path: data/processed/train.csv
+      hash: md5
+      md5: eb7d46d092312fb3e2a310d7fe71def4
+      size: 166402
+    - path: reports/data_stats.json
+      hash: md5
+      md5: 9af97beafb4ff20cb3f5661d341bb76a
+      size: 143
+  eda:
+    cmd: python -m src.eda
+    deps:
+    - path: data/raw/WA_Fn-UseC_-HR-Employee-Attrition.csv
+      hash: md5
+      md5: 699b02f7f57c2d38871d6610b3716b7d
+      size: 226503
+    - path: src/eda.py
+      hash: md5
+      md5: 5a055ce2aa80db800e47caf37be7e047
+      size: 4933
+    outs:
+    - path: reports/eda_summary.json
+      hash: md5
+      md5: a1c32b145e0658a4fcedaf1b3c17ba49
+      size: 1419
+    - path: reports/figures/eda
+      hash: md5
+      md5: 74de539d52e07af34a4d022d498607e1.dir
+      size: 849693
+      nfiles: 6
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 458a9c2633f164ffee1d820cace0576e
+      size: 41966
+    - path: data/processed/train.csv
+      hash: md5
+      md5: eb7d46d092312fb3e2a310d7fe71def4
+      size: 166402
+    - path: src/features.py
+      hash: md5
+      md5: 92c24831087ff97cedc8cef4b979bea6
+      size: 2679
+    - path: src/metrics.py
+      hash: md5
+      md5: 6120d8ff4696c5f34015e4170c7ef34e
+      size: 1718
+    - path: src/train.py
+      hash: md5
+      md5: 6d23f1a0680277f26021c24870de01c9
+      size: 8941
+    params:
+      params.yaml:
+        features:
+          engineered: true
+        mlflow:
+          experiment_name: employee-attrition
+          registered_model_name: employee-attrition-model
+        train:
+          cv_folds: 5
+          scoring: roc_auc
+          selection_metric: f1
+          threshold: 0.5
+          models:
+            logistic_regression:
+              C:
+              - 0.01
+              - 0.1
+              - 1.0
+              - 10.0
+              class_weight:
+              - balanced
+              max_iter:
+              - 2000
+            random_forest:
+              n_estimators:
+              - 200
+              - 400
+              max_depth:
+              - 6
+              - 10
+              - 
+              min_samples_leaf:
+              - 1
+              - 3
+              class_weight:
+              - balanced_subsample
+    outs:
+    - path: models/model.joblib
+      hash: md5
+      md5: b67d4b5ddf0edef9817377789c69472a
+      size: 8157
+    - path: models/model_metadata.json
+      hash: md5
+      md5: d9a6b6222c477882b34cd108a196701e
+      size: 1383
+    - path: reports/models_comparison.csv
+      hash: md5
+      md5: 63fb34e6676062a74aa358628d1e6995
+      size: 436
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 458a9c2633f164ffee1d820cace0576e
+      size: 41966
+    - path: models/model.joblib
+      hash: md5
+      md5: b67d4b5ddf0edef9817377789c69472a
+      size: 8157
+    - path: src/evaluate.py
+      hash: md5
+      md5: 6b50a0c6943583f2b5eee84153577f47
+      size: 4943
+    params:
+      params.yaml:
+        evaluate:
+          min_roc_auc: 0.75
+          min_recall: 0.5
+        train.threshold: 0.5
+    outs:
+    - path: reports/classification_report.txt
+      hash: md5
+      md5: e74e9da1dc5b0c4a004b4e319e02ef0b
+      size: 371
+    - path: reports/feature_importance.csv
+      hash: md5
+      md5: 366d004c7e50cba8d71e054d8a11ba46
+      size: 1757
+    - path: reports/figures/evaluation
+      hash: md5
+      md5: ed992815b8ad68b3b8e266fc940e4d6c.dir
+      size: 118580
+      nfiles: 3
+    - path: reports/metrics.json
+      hash: md5
+      md5: 501d5907b01b00fd393ff77a08128ae7
+      size: 188
+    - path: reports/plots/confusion.csv
+      hash: md5
+      md5: fa84a17e39ea5ac3175a50873edbe3e7
+      size: 1193
+    - path: reports/plots/precision_recall.csv
+      hash: md5
+      md5: a1eba0ec0501807adc89f14a9b43fe5c
+      size: 10847
+    - path: reports/plots/roc.csv
+      hash: md5
+      md5: a9df1bc34f3ac361eadaa9d6e32323f6
+      size: 2272
+  drift:
+    cmd: python -m src.monitoring.drift
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 458a9c2633f164ffee1d820cace0576e
+      size: 41966
+    - path: data/processed/train.csv
+      hash: md5
+      md5: eb7d46d092312fb3e2a310d7fe71def4
+      size: 166402
+    - path: src/monitoring/drift.py
+      hash: md5
+      md5: 1df7df912e36c43fdcbccf3454032127
+      size: 6548
+    params:
+      params.yaml:
+        monitoring:
+          drift_share_threshold: 0.25
+    outs:
+    - path: reports/drift
+      hash: md5
+      md5: c4c12efc661ad6cd8413e315019cf1ca.dir
+      size: 4840397
+      nfiles: 2

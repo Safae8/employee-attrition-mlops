@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Données et modèles : versionnés par DVC (fichiers .dvc / dvc.lock), pas par Git
+/data/raw/*.csv
+/data/processed/
+/models/model.joblib
+
+# MLflow (suivi local)
+mlflow.db
+mlruns/
+mlartifacts/
+
+# DVC : stockage local de démonstration
+/dvc_storage/
+
+# Monitoring : données de production journalisées par l'API
+/monitoring/production/*.csv
+
+# Divers
+.DS_Store
+.env
+.vscode/
+.idea/

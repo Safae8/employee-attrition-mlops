@@ -1,0 +1,198 @@
+{
+  "generated_at": "2026-12-05T19:16:17+00:00",
+  "n_reference": 1176,
+  "n_current": 294,
+  "n_columns": 30,
+  "n_drifted_columns": 3,
+  "drift_share": 0.1,
+  "dataset_drift": false,
+  "drifted_columns": [
+    "DistanceFromHome",
+    "TrainingTimesLastYear",
+    "YearsWithCurrManager"
+  ],
+  "columns": {
+    "Age": {
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "score": 0.0517,
+      "drift_detected": false
+    },
+    "DailyRate": {
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "score": 0.0394,
+      "drift_detected": false
+    },
+    "DistanceFromHome": {
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "score": 0.1029,
+      "drift_detected": true
+    },
+    "HourlyRate": {
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "score": 0.0972,
+      "drift_detected": false
+    },
+    "MonthlyIncome": {
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "score": 0.0895,
+      "drift_detected": false
+    },
+    "MonthlyRate": {
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "score": 0.0794,
+      "drift_detected": false
+    },
+    "NumCompaniesWorked": {
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "score": 0.0503,
+      "drift_detected": false
+    },
+    "PercentSalaryHike": {
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "score": 0.0435,
+      "drift_detected": false
+    },
+    "TotalWorkingYears": {
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "score": 0.0614,
+      "drift_detected": false
+    },
+    "TrainingTimesLastYear": {
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "score": 0.191,
+      "drift_detected": true
+    },
+    "YearsAtCompany": {
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "score": 0.0555,
+      "drift_detected": false
+    },
+    "YearsInCurrentRole": {
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "score": 0.0705,
+      "drift_detected": false
+    },
+    "YearsSinceLastPromotion": {
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "score": 0.0209,
+      "drift_detected": false
+    },
+    "YearsWithCurrManager": {
+      "method": "Wasserstein distance (normed)",
+      "threshold": 0.1,
+      "score": 0.1162,
+      "drift_detected": true
+    },
+    "BusinessTravel": {
+      "method": "Jensen-Shannon distance",
+      "threshold": 0.1,
+      "score": 0.0219,
+      "drift_detected": false
+    },
+    "Department": {
+      "method": "Jensen-Shannon distance",
+      "threshold": 0.1,
+      "score": 0.0276,
+      "drift_detected": false
+    },
+    "EducationField": {
+      "method": "Jensen-Shannon distance",
+      "threshold": 0.1,
+      "score": 0.0685,
+      "drift_detected": false
+    },
+    "Gender": {
+      "method": "Jensen-Shannon distance",
+      "threshold": 0.1,
+      "score": 0.0049,
+      "drift_detected": false
+    },
+    "JobRole": {
+      "method": "Jensen-Shannon distance",
+      "threshold": 0.1,
+      "score": 0.0803,
+      "drift_detected": false
+    },
+    "MaritalStatus": {
+      "method": "Jensen-Shannon distance",
+      "threshold": 0.1,
+      "score": 0.0098,
+      "drift_detected": false
+    },
+    "OverTime": {
+      "method": "Jensen-Shannon distance",
+      "threshold": 0.1,
+      "score": 0.0243,
+      "drift_detected": false
+    },
+    "Education": {
+      "method": "Jensen-Shannon distance",
+      "threshold": 0.1,
+      "score": 0.0234,
+      "drift_detected": false
+    },
+    "EnvironmentSatisfaction": {
+      "method": "Jensen-Shannon distance",
+      "threshold": 0.1,
+      "score": 0.0502,
+      "drift_detected": false
+    },
+    "JobInvolvement": {
+      "method": "Jensen-Shannon distance",
+      "threshold": 0.1,
+      "score": 0.0328,
+      "drift_detected": false
+    },
+    "JobLevel": {
+      "method": "Jensen-Shannon distance",
+      "threshold": 0.1,
+      "score": 0.0743,
+      "drift_detected": false
+    },
+    "JobSatisfaction": {
+      "method": "Jensen-Shannon distance",
+      "threshold": 0.1,
+      "score": 0.041,
+      "drift_detected": false
+    },
+    "PerformanceRating": {
+      "method": "Jensen-Shannon distance",
+      "threshold": 0.1,
+      "score": 0.0178,
+      "drift_detected": false
+    },
+    "RelationshipSatisfaction": {
+      "method": "Jensen-Shannon distance",
+      "threshold": 0.1,
+      "score": 0.0673,
+      "drift_detected": false
+    },
+    "StockOptionLevel": {
+      "method": "Jensen-Shannon distance",
+      "threshold": 0.1,
+      "score": 0.019,
+      "drift_detected": false
+    },
+    "WorkLifeBalance": {
+      "method": "Jensen-Shannon distance",
+      "threshold": 0.1,
+      "score": 0.047,
+      "drift_detected": false
+    }
+  },
+  "current_source": "test_set",
+  "drift_share_threshold": 0.25
+}

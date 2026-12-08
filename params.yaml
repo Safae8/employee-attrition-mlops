@@ -1,0 +1,47 @@
+# ---------------------------------------------------------------
+# Paramètres du pipeline (suivis par DVC : toute modification
+# relance uniquement les étapes concernées avec `dvc repro`)
+# ---------------------------------------------------------------
+data:
+  source_url: https://raw.githubusercontent.com/IBM/employee-attrition-aif360/master/data/emp_attrition.csv
+  raw_path: data/raw/WA_Fn-UseC_-HR-Employee-Attrition.csv
+  train_path: data/processed/train.csv
+  test_path: data/processed/test.csv
+  target: Attrition
+  # colonnes constantes ou identifiants, sans valeur prédictive
+  drop_columns: [EmployeeCount, Over18, StandardHours, EmployeeNumber]
+
+split:
+  test_size: 0.2
+  random_state: 42
+
+features:
+  engineered: true   # ajoute quelques variables dérivées (ratios d'ancienneté, revenu/niveau)
+
+train:
+  cv_folds: 5
+  scoring: roc_auc          # métrique optimisée pendant la recherche d'hyperparamètres
+  selection_metric: f1      # métrique (sur le jeu de test) utilisée pour choisir le meilleur modèle
+  threshold: 0.5            # seuil de décision probabilité -> classe "Yes"
+  models:
+    logistic_regression:
+      C: [0.01, 0.1, 1.0, 10.0]
+      class_weight: [balanced]
+      max_iter: [2000]
+    random_forest:
+      n_estimators: [200, 400]
+      max_depth: [6, 10, null]
+      min_samples_leaf: [1, 3]
+      class_weight: [balanced_subsample]
+
+mlflow:
+  experiment_name: employee-attrition
+  registered_model_name: employee-attrition-model
+
+evaluate:
+  # quality gate : la CI échoue si le modèle ne respecte pas ces seuils
+  min_roc_auc: 0.75
+  min_recall: 0.50
+
+monitoring:
+  drift_share_threshold: 0.25  # part de colonnes en dérive au-delà de laquelle on alerte

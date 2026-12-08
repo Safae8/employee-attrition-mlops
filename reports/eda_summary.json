@@ -1,0 +1,63 @@
+{
+  "shape": [
+    1470,
+    31
+  ],
+  "missing_values": 0,
+  "duplicates": 0,
+  "attrition_rate": 0.1612,
+  "top_correlations_with_target": {
+    "TotalWorkingYears": -0.171,
+    "JobLevel": -0.169,
+    "YearsInCurrentRole": -0.161,
+    "MonthlyIncome": -0.16,
+    "Age": -0.159,
+    "YearsWithCurrManager": -0.156,
+    "StockOptionLevel": -0.137,
+    "YearsAtCompany": -0.134
+  },
+  "attrition_rate_by_category": {
+    "BusinessTravel": {
+      "Non-Travel": 0.08,
+      "Travel_Rarely": 0.15,
+      "Travel_Frequently": 0.249
+    },
+    "Department": {
+      "Research & Development": 0.138,
+      "Human Resources": 0.19,
+      "Sales": 0.206
+    },
+    "EducationField": {
+      "Other": 0.134,
+      "Medical": 0.136,
+      "Life Sciences": 0.147,
+      "Marketing": 0.22,
+      "Technical Degree": 0.242,
+      "Human Resources": 0.259
+    },
+    "Gender": {
+      "Female": 0.148,
+      "Male": 0.17
+    },
+    "JobRole": {
+      "Research Director": 0.025,
+      "Manager": 0.049,
+      "Healthcare Representative": 0.069,
+      "Manufacturing Director": 0.069,
+      "Research Scientist": 0.161,
+      "Sales Executive": 0.175,
+      "Human Resources": 0.231,
+      "Laboratory Technician": 0.239,
+      "Sales Representative": 0.398
+    },
+    "MaritalStatus": {
+      "Divorced": 0.101,
+      "Married": 0.125,
+      "Single": 0.255
+    },
+    "OverTime": {
+      "No": 0.104,
+      "Yes": 0.305
+    }
+  }
+}

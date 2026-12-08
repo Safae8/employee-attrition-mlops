@@ -1,0 +1,37 @@
+groups:
+  - name: attrition-api
+    rules:
+      - alert: AttritionApiDown
+        expr: up{job="attrition-api"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "L'API de prédiction ne répond plus"
+
+      - alert: AttritionModelNotLoaded
+        expr: attrition_model_loaded == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "Le modèle n'est pas chargé dans l'API"
+
+      - alert: AttritionHighLatency
+        expr: histogram_quantile(0.95, sum(rate(api_request_latency_seconds_bucket{endpoint=~"/predict.*"}[5m])) by (le)) > 0.5
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Latence p95 des prédictions > 500 ms"
+
+      - alert: AttritionHighErrorRate
+        expr: sum(rate(api_requests_total{status=~"5.."}[5m])) / clamp_min(sum(rate(api_requests_total[5m])), 1e-9) > 0.05
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Plus de 5 % de réponses 5xx"
+
+      - alert: AttritionDataDrift
+        expr: attrition_data_drift_detected == 1
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "Dérive des données détectée par Evidently : ré-entraînement recommandé"

@@ -1,0 +1,12 @@
+# Dépendances minimales de l'image Docker de l'API (inférence uniquement).
+# Les versions de numpy / pandas / scikit-learn DOIVENT être identiques à celles
+# de l'entraînement pour recharger le modèle sérialisé avec joblib.
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+joblib==1.6.0
+pyyaml==6.0.3
+fastapi==0.165.2
+uvicorn[standard]==0.54.0
+pydantic==2.13.5
+prometheus-client==0.26.0

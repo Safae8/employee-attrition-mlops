@@ -1,0 +1,10 @@
+Modèle : logistic_regression (seuil = 0.5)
+
+              precision    recall  f1-score   support
+
+          No     0.9198    0.7895    0.8497       247
+         Yes     0.3659    0.6383    0.4651        47
+
+    accuracy                         0.7653       294
+   macro avg     0.6428    0.7139    0.6574       294
+weighted avg     0.8313    0.7653    0.7882       294

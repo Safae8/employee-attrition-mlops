@@ -1,0 +1,115 @@
+# Pipeline DVC : `dvc repro` exécute uniquement les étapes dont les dépendances
+# (code, données ou paramètres de params.yaml) ont changé.
+# Visualiser le graphe : `dvc dag`
+stages:
+  ingest:
+    cmd: python -m src.ingest
+    deps:
+      - src/ingest.py
+    params:
+      - data.source_url
+    outs:
+      - data/raw/WA_Fn-UseC_-HR-Employee-Attrition.csv
+
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+      - data/raw/WA_Fn-UseC_-HR-Employee-Attrition.csv
+      - src/prepare.py
+      - src/config.py
+    params:
+      - data.target
+      - data.drop_columns
+      - split
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+    metrics:
+      - reports/data_stats.json:
+          cache: false
+
+  eda:
+    cmd: python -m src.eda
+    deps:
+      - data/raw/WA_Fn-UseC_-HR-Employee-Attrition.csv
+      - src/eda.py
+    outs:
+      - reports/figures/eda:
+          cache: false
+      - reports/eda_summary.json:
+          cache: false
+
+  train:
+    cmd: python -m src.train
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - src/train.py
+      - src/features.py
+      - src/metrics.py
+    params:
+      - features
+      - train
+      - mlflow
+    outs:
+      - models/model.joblib
+      - models/model_metadata.json:
+          cache: false
+      - reports/models_comparison.csv:
+          cache: false
+
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+      - models/model.joblib
+      - data/processed/test.csv
+      - src/evaluate.py
+    params:
+      - evaluate
+      - train.threshold
+    metrics:
+      - reports/metrics.json:
+          cache: false
+    plots:
+      - reports/plots/roc.csv:
+          cache: false
+      - reports/plots/precision_recall.csv:
+          cache: false
+      - reports/plots/confusion.csv:
+          cache: false
+    outs:
+      - reports/figures/evaluation:
+          cache: false
+      - reports/feature_importance.csv:
+          cache: false
+      - reports/classification_report.txt:
+          cache: false
+
+  drift:
+    cmd: python -m src.monitoring.drift
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - src/monitoring/drift.py
+    params:
+      - monitoring
+    outs:
+      - reports/drift:
+          cache: false
+
+plots:
+  - ROC:
+      template: simple
+      x: fpr
+      y:
+        reports/plots/roc.csv: tpr
+  - Precision-Recall:
+      template: simple
+      x: recall
+      y:
+        reports/plots/precision_recall.csv: precision
+  - Confusion:
+      template: confusion
+      x: actual
+      y:
+        reports/plots/confusion.csv: predicted
