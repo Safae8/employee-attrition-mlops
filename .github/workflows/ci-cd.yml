@@ -130,8 +130,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-    outputs:
-      image: ${{ steps.meta.outputs.image }}
     steps:
       - uses: actions/checkout@v4
 
@@ -198,7 +196,7 @@ jobs:
       - name: Vérification de l'image publiée sur Docker Hub
         if: env.DOCKERHUB_USERNAME != ''
         run: |
-          IMAGE="${{ needs.docker.outputs.image }}:${{ github.sha }}"
+          IMAGE="${DOCKERHUB_USERNAME}/${IMAGE_NAME}:${GITHUB_SHA}"
           docker pull "$IMAGE"
           docker run -d --name api -p 8000:8000 "$IMAGE"
           for i in $(seq 1 30); do curl -sf http://localhost:8000/health && break; sleep 2; done
@@ -211,4 +209,4 @@ jobs:
       - name: Résumé du déploiement
         run: |
           echo "## Déploiement" >> "$GITHUB_STEP_SUMMARY"
-          echo "Image : \`${{ needs.docker.outputs.image }}:${{ github.sha }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "Image : \`${DOCKERHUB_USERNAME:-local}/${IMAGE_NAME}:${GITHUB_SHA}\`" >> "$GITHUB_STEP_SUMMARY"
