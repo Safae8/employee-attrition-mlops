@@ -14,15 +14,15 @@ stages:
     outs:
     - path: data/raw/WA_Fn-UseC_-HR-Employee-Attrition.csv
       hash: md5
-      md5: 699b02f7f57c2d38871d6610b3716b7d
-      size: 226503
+      md5: 4cd2a4ef5ea9408287200b548fd35e23
+      size: 227974
   prepare:
     cmd: python -m src.prepare
     deps:
     - path: data/raw/WA_Fn-UseC_-HR-Employee-Attrition.csv
       hash: md5
-      md5: 699b02f7f57c2d38871d6610b3716b7d
-      size: 226503
+      md5: 4cd2a4ef5ea9408287200b548fd35e23
+      size: 227974
     - path: src/config.py
       hash: md5
       md5: db7132a3e1cfab54cc87fc60b954d2bd
@@ -45,16 +45,16 @@ stages:
     outs:
     - path: data/processed/test.csv
       hash: md5
-      md5: 458a9c2633f164ffee1d820cace0576e
-      size: 41966
+      md5: ef9fc68690cf2ca73221c34b78ebbab5
+      size: 42261
     - path: data/processed/train.csv
       hash: md5
-      md5: eb7d46d092312fb3e2a310d7fe71def4
-      size: 166402
+      md5: d7f3bd542420f3efb724ea6064c3d050
+      size: 167579
     - path: reports/data_stats.json
       hash: md5
-      md5: 9af97beafb4ff20cb3f5661d341bb76a
-      size: 143
+      md5: cc8b083d3205f7c9e0cb57a6cfc2719c
+      size: 150
   eda:
     cmd: python -m src.eda
     deps:
@@ -81,12 +81,12 @@ stages:
     deps:
     - path: data/processed/test.csv
       hash: md5
-      md5: 458a9c2633f164ffee1d820cace0576e
-      size: 41966
+      md5: ef9fc68690cf2ca73221c34b78ebbab5
+      size: 42261
     - path: data/processed/train.csv
       hash: md5
-      md5: eb7d46d092312fb3e2a310d7fe71def4
-      size: 166402
+      md5: d7f3bd542420f3efb724ea6064c3d050
+      size: 167579
     - path: src/features.py
       hash: md5
       md5: 92c24831087ff97cedc8cef4b979bea6
@@ -138,16 +138,16 @@ stages:
     outs:
     - path: models/model.joblib
       hash: md5
-      md5: b67d4b5ddf0edef9817377789c69472a
+      md5: c9c22fdbb3abed861121281ed718d00f
       size: 8157
     - path: models/model_metadata.json
       hash: md5
-      md5: d9a6b6222c477882b34cd108a196701e
-      size: 1383
+      md5: c1895c1b79745f5264bce8e6648ea157
+      size: 1440
     - path: reports/models_comparison.csv
       hash: md5
-      md5: 63fb34e6676062a74aa358628d1e6995
-      size: 436
+      md5: 70d650e6736223ca063a67fa1398aea8
+      size: 439
   evaluate:
     cmd: python -m src.evaluate
     deps:
